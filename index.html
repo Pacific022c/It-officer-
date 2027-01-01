@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a"><meta name="description" content="IT Officer Academy - exam preparation portal">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css"><title>IT Officer Academy</title>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="logo">IT</span><span>IT OFFICER <b>ACADEMY</b><small>Zero to Advanced Preparation</small></span></a><button id="installBtn" class="ghost" hidden>Install App</button></header>
+<main>
+<section id="home" class="screen">
+  <div class="hero"><div class="eyebrow">YOUR PERSONAL STUDY PORTAL</div><h1>अपनी तैयारी को<br><em>0 से 100%</em> तक ले जाएँ।</h1><p>Exam चुनें, subject खोलें और chapter-wise पढ़ाई शुरू करें।</p></div>
+  <h2>Exam Selection</h2><div id="examGrid" class="grid"></div>
+  <div class="note">नोट: प्रत्येक भर्ती का वास्तविक syllabus और exam pattern उसकी नवीनतम official notification से verify करें।</div>
+</section>
+<section id="subjects" class="screen" hidden>
+  <button class="back" data-go="home">← Exam Selection</button><div class="sectionhead"><div class="eyebrow">SELECTED EXAM</div><h1 id="examTitle"></h1><p id="examDesc"></p></div>
+  <h2>Subject Selection</h2><div id="subjectGrid" class="grid"></div>
+</section>
+<section id="course" class="screen" hidden>
+  <button class="back" data-go="subjects">← Subjects</button><div class="sectionhead"><div class="eyebrow" id="courseExam"></div><h1 id="subjectTitle"></h1><p>Chapter-wise lessons · Practice · Revision</p></div>
+  <div class="progressbox"><div class="progressrow"><b>Subject Progress</b><strong id="progressText">0%</strong></div><div class="track"><span id="progressBar"></span></div></div>
+  <div class="tabs"><button class="tab active" data-tab="syllabus">Syllabus</button><button class="tab" data-tab="practice">Practice</button><button class="tab" data-tab="pyq">PYQ</button></div>
+  <div id="syllabusPanel"></div><div id="practicePanel" hidden></div><div id="pyqPanel" hidden></div>
+</section>
+<section id="lesson" class="screen" hidden>
+  <button class="back" data-go="course">← Chapter List</button><div class="sectionhead"><div class="eyebrow">LESSON</div><h1 id="lessonTitle"></h1></div><article id="lessonBody" class="lesson"></article><button id="completeBtn" class="primary wide">Mark chapter complete</button>
+</section>
+</main>
+<footer>IT Officer Academy · Independent study project</footer>
+<script src="app.js"></script><script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
+</body></html>
